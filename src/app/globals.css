@@ -1,0 +1,509 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Emerald Unisex Salon — design tokens
+   Emerald for depth, cream for air, champagne gold as a quiet accent.
+------------------------------------------------------------------- */
+@theme {
+  --color-emerald-50: #eef4f0;
+  --color-emerald-100: #d9e6de;
+  --color-emerald-200: #b3ccbe;
+  --color-emerald-300: #86ae9a;
+  --color-emerald-400: #568a70;
+  --color-emerald-500: #2e6e55;
+  --color-emerald-600: #1b5a43;
+  --color-emerald-700: #114a36;
+  --color-emerald-800: #0b3b2b;
+  --color-emerald-900: #072c20;
+  --color-emerald-950: #041c15;
+
+  --color-cream-50: #fcfaf5;
+  --color-cream-100: #f6f1e6;
+  --color-cream-200: #ede5d3;
+  --color-cream-300: #dfd3ba;
+  --color-cream-400: #c9ba9b;
+
+  --color-gold-200: #e7d8b5;
+  --color-gold-300: #d9c393;
+  --color-gold-400: #c7ab72;
+  --color-gold-500: #b09358;
+  --color-gold-600: #8e7440;
+  --color-gold-700: #6e5930;
+
+  --color-ink: #0e211a;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  /* Overshoots a touch at both ends — the playful curve of the women's edit. */
+  --ease-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+
+  --animate-marquee: marquee var(--marquee-duration, 48s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 48s) linear infinite reverse;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-drift-alt: drift-alt 11s ease-in-out infinite;
+  --animate-scan: scan 1.9s var(--ease-curtain) infinite;
+
+  /* Men's hero opening: the portal holds small for a beat, then opens.
+     Pure CSS so it plays before hydration and needs no JavaScript. */
+  --animate-portal-open: portal-open 1.7s var(--ease-curtain) 1.5s both;
+  --animate-portal-scene: portal-fade 1.3s var(--ease-silk) 2s both;
+  --animate-portal-ink: portal-ink 1.1s var(--ease-silk) 2.4s both;
+  --animate-portal-mark: portal-mark 0.6s ease-out 1.5s both;
+  --animate-portal-after: portal-fade 1.2s var(--ease-silk) 3s both;
+
+  /* Floating props beside the men's hero window. Bob and sway run on
+     separate wrappers with different periods, so the path never visibly
+     repeats; each is a plain two-point alternate, which cannot jump at the
+     loop. Negative delays start them mid-cycle and out of phase. */
+  --animate-prop-in-left: prop-in-left 1.6s var(--ease-silk) 2.7s both;
+  --animate-prop-in-right: prop-in-right 1.6s var(--ease-silk) 2.95s both;
+  --animate-prop-bob: prop-bob 5.4s ease-in-out -1.2s infinite alternate;
+  --animate-prop-bob-slow: prop-bob 7.1s ease-in-out -3.4s infinite alternate;
+  --animate-prop-sway: prop-sway 8.3s ease-in-out -2s infinite alternate;
+  --animate-prop-sway-slow: prop-sway 10.9s ease-in-out -6s infinite alternate-reverse;
+
+  @keyframes prop-in-left {
+    from {
+      opacity: 0;
+      transform: translate3d(-9vw, 4vh, 0) rotate(-18deg) scale(0.82);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+  }
+  @keyframes prop-in-right {
+    from {
+      opacity: 0;
+      transform: translate3d(9vw, 5vh, 0) rotate(16deg) scale(0.82);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+  }
+  @keyframes prop-bob {
+    from {
+      transform: translate3d(0, 0.9vmin, 0);
+    }
+    to {
+      transform: translate3d(0, -1.6vmin, 0);
+    }
+  }
+  @keyframes prop-sway {
+    from {
+      transform: translate3d(-0.5vmin, 0, 0) rotate(-3.2deg);
+    }
+    to {
+      transform: translate3d(0.6vmin, 0, 0) rotate(3.8deg);
+    }
+  }
+
+  /* Neon tube: stutters on like a real sign, then breathes very slightly. */
+  --animate-neon-on: neon-on 1.3s linear 0.25s both;
+  --animate-neon-breathe: neon-breathe 4.5s ease-in-out 2.4s infinite;
+
+  @keyframes neon-on {
+    0% {
+      opacity: 0;
+    }
+    6% {
+      opacity: 0.9;
+    }
+    10% {
+      opacity: 0.15;
+    }
+    16% {
+      opacity: 1;
+    }
+    22% {
+      opacity: 0.4;
+    }
+    27%,
+    55% {
+      opacity: 1;
+    }
+    58% {
+      opacity: 0.6;
+    }
+    62%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes neon-breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.72;
+    }
+  }
+  /* Each dust layer travels exactly one tile, so the loop is seamless. */
+  @keyframes dust-a {
+    to {
+      transform: translate3d(0, -460px, 0);
+    }
+  }
+  @keyframes dust-b {
+    to {
+      transform: translate3d(-680px, -540px, 0);
+    }
+  }
+  @keyframes dust-c {
+    to {
+      transform: translate3d(420px, -620px, 0);
+    }
+  }
+
+  @keyframes portal-open {
+    from {
+      transform: scale(0.42);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes portal-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes portal-ink {
+    from {
+      opacity: 0.09;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes portal-mark {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes scan {
+    from {
+      transform: translate3d(-100%, 0, 0);
+    }
+    to {
+      transform: translate3d(200%, 0, 0);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0) rotate(2.5deg);
+    }
+  }
+  @keyframes drift-alt {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(6px, 12px, 0) rotate(-3deg);
+    }
+  }
+}
+
+/* "still": visitors who asked for reduced motion, and screens too short to
+   pin a full-height scene (landscape phones). Pinned sequences lay their
+   scenes out as ordinary stacked blocks under this variant. */
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce), (max-height: 560px) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--color-cream-100);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+    /* clip (not hidden) so position: sticky keeps working everywhere */
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    color: var(--color-ink);
+    background: var(--color-cream-100);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-emerald-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 50;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Type & layout utilities
+------------------------------------------------------------------- */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 50;
+  line-height: 1;
+  letter-spacing: -0.022em;
+}
+
+/* Men's edit: heavier, upper-case, tighter. Same family, different voice. */
+@utility display-bold {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-variation-settings: "SOFT" 0;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+@utility shell {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1480px;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+@utility arch {
+  border-radius: 999px 999px 0 0;
+}
+
+/* Photography treatment for the men's edit: monochrome that warms to colour. */
+@utility mono {
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 0.9s var(--ease-silk);
+}
+
+/* Outlined display type, used tone-on-tone behind content. */
+.stroke-text {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--stroke, currentColor);
+}
+
+/* Men's hero backdrop: a barely-there grid that fades toward the edges,
+   and a scatter of champagne specks. Two speck tiles of different sizes
+   overlap so the pattern never reads as a repeat. */
+.portal-grid {
+  background-image:
+    linear-gradient(rgba(252, 250, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(252, 250, 245, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 20%, transparent 100%);
+}
+
+/* Dust: three tiled layers of soft specks, each drifting its own way at its
+   own speed. Every layer is one tile larger than the screen and moves by
+   exactly one tile per loop. Transform-only, so it stays on the compositor. */
+.portal-dust {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.portal-dust > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+}
+.portal-dust > i:nth-child(1) {
+  width: 100%;
+  height: calc(100% + 460px);
+  background-size: 520px 460px;
+  background-image:
+    radial-gradient(circle 2.2px at 14% 22%, rgba(240, 226, 190, 0.85) 0 35%, transparent 100%),
+    radial-gradient(circle 1.6px at 63% 71%, rgba(240, 226, 190, 0.6) 0 35%, transparent 100%),
+    radial-gradient(circle 1.4px at 86% 12%, rgba(160, 235, 205, 0.6) 0 35%, transparent 100%);
+  animation: dust-a 58s linear infinite;
+}
+.portal-dust > i:nth-child(2) {
+  width: calc(100% + 680px);
+  height: calc(100% + 540px);
+  background-size: 680px 540px;
+  background-image:
+    radial-gradient(circle 1.8px at 31% 64%, rgba(160, 235, 205, 0.7) 0 35%, transparent 100%),
+    radial-gradient(circle 2.6px at 78% 28%, rgba(255, 221, 150, 0.75) 0 30%, transparent 100%),
+    radial-gradient(circle 1.3px at 8% 9%, rgba(240, 226, 190, 0.55) 0 35%, transparent 100%);
+  animation: dust-b 92s linear infinite;
+}
+.portal-dust > i:nth-child(3) {
+  left: -420px;
+  width: calc(100% + 420px);
+  height: calc(100% + 620px);
+  background-size: 420px 620px;
+  background-image:
+    radial-gradient(circle 1.5px at 52% 40%, rgba(240, 226, 190, 0.6) 0 35%, transparent 100%),
+    radial-gradient(circle 1.2px at 19% 86%, rgba(160, 235, 205, 0.5) 0 35%, transparent 100%);
+  animation: dust-c 76s linear infinite;
+}
+
+/* Neon tube in the shape of the arch: only the ring is painted (the mask
+   knocks out the middle), so glow copies can be blurred around it without
+   filling the window. --ring is the tube thickness. */
+.neon-ring {
+  --neon: linear-gradient(
+    96deg,
+    #1dfb9c 0%,
+    #6dffc4 16%,
+    rgba(210, 255, 238, 0.55) 40%,
+    rgba(255, 240, 205, 0.55) 60%,
+    #ffd27a 84%,
+    #ffae3d 100%
+  );
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  padding: var(--ring, 2px);
+  background: var(--neon);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* The tube itself: almost white, as lit glass is. */
+.neon-core {
+  --neon: linear-gradient(
+    96deg,
+    #b5ffe0 0%,
+    #f2fffa 22%,
+    rgba(255, 255, 255, 0.75) 50%,
+    #fff7e6 78%,
+    #ffe0a3 100%
+  );
+}
+
+/* Women's page opening card. Hidden unless the pre-paint script marks it to
+   play; if scripts then never run, it clears itself rather than trap the page. */
+.intro {
+  display: none;
+}
+.intro[data-state="play"] {
+  display: block;
+  animation: intro-failsafe 0.6s linear 9s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Navigation link whose letters roll up one after another on hover. The
+   "second row" is a text-shadow copy, so there is no duplicate text in the DOM. */
+.roll-letters > span {
+  display: inline-block;
+  text-shadow: 0 1.6em 0 currentColor;
+  transition: translate 0.45s var(--ease-back);
+  transition-delay: calc(var(--i) * 14ms);
+}
+@media (hover: hover) {
+  a:hover > .roll-letters > span,
+  a:focus-visible > .roll-letters > span {
+    translate: 0 -1.6em;
+  }
+}
+
+/* Lock page scroll while an overlay (menu, lightbox, page curtain) is open. */
+html[data-scroll-lock="true"] {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: keep the content, drop the choreography.
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-pause,
+  .portal-dust > i {
+    animation: none !important;
+  }
+}
