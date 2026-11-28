@@ -10,11 +10,21 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { RoundCta } from "@/components/ui/RoundCta";
 import { Tag } from "@/components/ui/Tag";
 import { BrideInFrame } from "@/components/women/BridePortrait";
-import { BrideTraveller, type BridePhase } from "@/components/women/BrideTraveller";
+import {
+  BrideTraveller,
+  type BridePhase,
+} from "@/components/women/BrideTraveller";
 import { TurnBrideInFrame } from "@/components/women/BrideTurn";
 import {
   BEATS,
@@ -31,6 +41,7 @@ import { whatsappLink } from "@/config/site";
 import { useTurnAway } from "@/lib/bride-handoff";
 import { cn } from "@/lib/cn";
 import { back, silk } from "@/lib/motion";
+import { useDesktop } from "@/lib/use-desktop";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const services = womenServices;
@@ -57,7 +68,8 @@ const tones = [
 
 const tilts = [-2.5, 2, -1.5, 2.5, -2, 1.5, -2];
 /** The first four are built around the wedding; the rest are for other occasions. */
-const group = (index: number) => (index < 4 ? "Around the wedding" : "Occasion & creative");
+const group = (index: number) =>
+  index < 4 ? "Around the wedding" : "Occasion & creative";
 const word = (name: string) => name.replace(" Makeup", "");
 
 /**
@@ -75,9 +87,12 @@ function usePortal(
   arch: RefObject<HTMLElement | null>,
   still: boolean,
 ) {
-  const size = useRef<{ width: number; height: number; archWidth: number; archHeight: number } | null>(
-    null,
-  );
+  const size = useRef<{
+    width: number;
+    height: number;
+    archWidth: number;
+    archHeight: number;
+  } | null>(null);
   const measured = useMotionValue(0);
 
   useEffect(() => {
@@ -98,7 +113,11 @@ function usePortal(
   }, [box, arch, measured]);
 
   const grown = (value: number) =>
-    still ? (value >= 0.5 ? 1 : 0) : easeInOut(through(value, BEATS.portal[0], BEATS.portal[1]));
+    still
+      ? value >= 0.5
+        ? 1
+        : 0
+      : easeInOut(through(value, BEATS.portal[0], BEATS.portal[1]));
 
   /** The arch as a clip-path, `grow` of the way from its hero size to covering the screen. */
   const shape = (grow: number, rim: number) => {
@@ -115,11 +134,19 @@ function usePortal(
     return `inset(${(s.height - height).toFixed(1)}px ${side}px 0px ${side}px round ${radius}px ${radius}px 0px 0px)`;
   };
 
-  const stage = useTransform<number, string>([progress, measured], ([value]) => shape(grown(value), 0));
-  const rim = useTransform<number, string>([progress, measured], ([value]) => shape(grown(value), 1.5));
+  const stage = useTransform<number, string>([progress, measured], ([value]) =>
+    shape(grown(value), 0),
+  );
+  const rim = useTransform<number, string>([progress, measured], ([value]) =>
+    shape(grown(value), 1.5),
+  );
   // Fades in inside the arch just before it starts to grow.
   const opacity = useTransform(progress, (value) =>
-    still ? (value >= 0.5 ? 1 : 0) : through(value, 0.012, BEATS.portal[0] + 0.02),
+    still
+      ? value >= 0.5
+        ? 1
+        : 0
+      : through(value, 0.012, BEATS.portal[0] + 0.02),
   );
   return { stage, rim, opacity };
 }
@@ -139,14 +166,31 @@ type EnterProps = {
 };
 
 /** A piece of the stage arriving, tied to the scroll rather than to a clock. */
-function Enter({ progress, from, to, x = 0, y = 0, scale = 1, still, className, children }: EnterProps) {
-  const arrived = (value: number) => (still ? 1 : easeOut(through(value, from, to)));
+function Enter({
+  progress,
+  from,
+  to,
+  x = 0,
+  y = 0,
+  scale = 1,
+  still,
+  className,
+  children,
+}: EnterProps) {
+  const arrived = (value: number) =>
+    still ? 1 : easeOut(through(value, from, to));
   const opacity = useTransform(progress, arrived);
   const dx = useTransform(progress, (value) => (1 - arrived(value)) * x);
   const dy = useTransform(progress, (value) => (1 - arrived(value)) * y);
-  const size = useTransform(progress, (value) => scale + (1 - scale) * arrived(value));
+  const size = useTransform(
+    progress,
+    (value) => scale + (1 - scale) * arrived(value),
+  );
   return (
-    <motion.div style={{ opacity, x: dx, y: dy, scale: size }} className={className}>
+    <motion.div
+      style={{ opacity, x: dx, y: dy, scale: size }}
+      className={className}
+    >
       {children}
     </motion.div>
   );
@@ -182,23 +226,40 @@ export function ServiceSlider() {
   const [open, setOpen] = useState(false);
   // Where the hero bride is on her way into the first card's frame.
   const [bridePhase, setBridePhase] = useState<BridePhase>("rest");
-  const onBridePhase = useCallback((phase: BridePhase) => setBridePhase(phase), []);
+  const onBridePhase = useCallback(
+    (phase: BridePhase) => setBridePhase(phase),
+    [],
+  );
   const reduce = useReducedMotion();
   const still = Boolean(reduce);
+  // Phones stack the description under the frame, in the bride's path (see below).
+  const desktop = useDesktop();
   // True once the last service's bride has stepped out of her frame.
   const turnAway = useTurnAway();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
   // 0–1 across the hand-off from the hero; stays at 1 while the services play.
-  const handoff = useTransform(scrollYProgress, (value) => clamp((value * TRAVEL) / HANDOFF));
+  const handoff = useTransform(scrollYProgress, (value) =>
+    clamp((value * TRAVEL) / HANDOFF),
+  );
   const portal = usePortal(handoff, pinned, arch, still);
   // 0–1 across the closing stretch; the copy around the frame fades as she leaves it.
   const staying = useTransform(scrollYProgress, (value) =>
-    still ? 1 : 1 - through((value * TRAVEL - HANDOFF - COUNT * STEP) / OUTRO, 0.04, 0.4),
+    still
+      ? 1
+      : 1 -
+        through((value * TRAVEL - HANDOFF - COUNT * STEP) / OUTRO, 0.04, 0.4),
   );
   // Two arch outlines behind the card lean against each other as the page scrolls.
-  const lean = useTransform(scrollYProgress, (value) => (reduce ? 0 : -7 + 14 * value));
-  const counterLean = useTransform(scrollYProgress, (value) => (reduce ? 0 : 5 - 10 * value));
+  const lean = useTransform(scrollYProgress, (value) =>
+    reduce ? 0 : -7 + 14 * value,
+  );
+  const counterLean = useTransform(scrollYProgress, (value) =>
+    reduce ? 0 : 5 - 10 * value,
+  );
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     setOpen((value * TRAVEL) / HANDOFF > 0.62);
@@ -234,7 +295,10 @@ export function ServiceSlider() {
       aria-labelledby="services-title"
       // Laid over the hero from the top of the page; only the opened stage takes clicks.
       className="pointer-events-none relative z-10"
-      style={{ marginTop: `-${100 + HANDOFF}svh`, height: `${TRAVEL + 100}svh` }}
+      style={{
+        marginTop: `-${100 + HANDOFF}svh`,
+        height: `${TRAVEL + 100}svh`,
+      }}
     >
       {/* Anchors: the section as a whole, then one per service where it is on stage. */}
       <span
@@ -259,7 +323,11 @@ export function ServiceSlider() {
         className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden"
       >
         {/* Measuring stick: the hero's arch, so the doorway starts from exactly its shape. */}
-        <div ref={arch} aria-hidden="true" className={cn("invisible", HERO_ARCH_BOX)} />
+        <div
+          ref={arch}
+          aria-hidden="true"
+          className={cn("invisible", HERO_ARCH_BOX)}
+        />
 
         {/* The doorway's gold rim */}
         <motion.div
@@ -281,9 +349,16 @@ export function ServiceSlider() {
         >
           {/* Section heading */}
           <div className="shell relative z-10 flex items-end justify-between gap-8 pt-[5.25rem] lg:pt-28">
-            <Enter progress={handoff} from={0.44} to={0.78} x={-70} still={still}>
+            <Enter
+              progress={handoff}
+              from={0.44}
+              to={0.78}
+              x={-70}
+              still={still}
+            >
               <p className="eyebrow opacity-60">
-                Women&apos;s services <span aria-hidden="true">·</span> {group(active)}
+                Women&apos;s services <span aria-hidden="true">·</span>{" "}
+                {group(active)}
               </p>
               <h2
                 id="services-title"
@@ -301,8 +376,9 @@ export function ServiceSlider() {
               className="hidden max-w-[21rem] lg:block"
             >
               <p className="text-[0.92rem] leading-relaxed opacity-70">
-                Makeup for the wedding itself, the events around it and the occasions in between.
-                Each one is planned with you before a single brush is picked up.
+                Makeup for the wedding itself, the events around it and the
+                occasions in between. Each one is planned with you before a
+                single brush is picked up.
               </p>
             </Enter>
           </div>
@@ -344,13 +420,17 @@ export function ServiceSlider() {
 
               {/* Portrait cards: all mounted, so every photograph is ready before its turn */}
               {services.map((item, index) => {
-                const state = index === active ? "on" : index < active ? "before" : "after";
+                const state =
+                  index === active ? "on" : index < active ? "before" : "after";
                 return (
                   <motion.div
                     key={item.id}
                     aria-hidden={index !== active}
                     // The first card stays out of sight until the bride has landed in it.
-                    style={{ visibility: index === 0 && !brideLanded ? "hidden" : "visible" }}
+                    style={{
+                      visibility:
+                        index === 0 && !brideLanded ? "hidden" : "visible",
+                    }}
                     className="arch absolute inset-0 overflow-hidden shadow-[0_30px_60px_-30px_rgba(2,18,13,0.7)]"
                     initial={false}
                     animate={state}
@@ -398,7 +478,7 @@ export function ServiceSlider() {
 
               {/* Stickers */}
               <motion.div
-                className="absolute -left-3 -top-5 z-20 lg:left-auto lg:right-[calc(100%-2.75rem)] lg:top-[15%]"
+                className="absolute -left-3 -top-14 z-20 lg:left-auto lg:right-[calc(100%-2.75rem)] lg:top-[15%]"
                 initial={false}
                 animate={{
                   opacity: stickersOn ? 1 : 0,
@@ -422,7 +502,9 @@ export function ServiceSlider() {
                     <h3
                       className={cn(
                         "-mt-0.5 rotate-[3deg] whitespace-nowrap rounded-[6px] px-4 py-2.5 font-serif text-[clamp(1.2rem,2.1vw,1.95rem)] leading-none shadow-[0_16px_30px_-16px_rgba(2,18,13,0.6)] lg:px-5 lg:py-3",
-                        tone.dark ? "bg-cream-50 text-emerald-900" : "bg-emerald-800 text-cream-50",
+                        tone.dark
+                          ? "bg-cream-50 text-emerald-900"
+                          : "bg-emerald-800 text-cream-50",
                       )}
                     >
                       {service.name}
@@ -435,11 +517,20 @@ export function ServiceSlider() {
               <motion.div
                 className="absolute -bottom-4 -right-6 z-20 lg:-right-14 lg:bottom-8"
                 initial={false}
-                animate={{ opacity: stickersOn ? 1 : 0, scale: stickersOn ? 1 : 0.4 }}
-                transition={{ duration: 0.55, ease: back, delay: stickersOn ? 0.08 : 0 }}
+                animate={{
+                  opacity: stickersOn ? 1 : 0,
+                  scale: stickersOn ? 1 : 0.4,
+                }}
+                transition={{
+                  duration: 0.55,
+                  ease: back,
+                  delay: stickersOn ? 0.08 : 0,
+                }}
               >
                 <RoundCta
-                  href={whatsappLink(`Hello Emerald, I would like to book ${service.name}.`)}
+                  href={whatsappLink(
+                    `Hello Emerald, I would like to book ${service.name}.`,
+                  )}
                   external
                   lines={["Book this", "look"]}
                   label={`Book ${service.name} on WhatsApp`}
@@ -452,9 +543,11 @@ export function ServiceSlider() {
             {/* Description */}
             <Enter
               progress={handoff}
-              from={0.6}
-              to={0.94}
-              x={60}
+              // On phones it waits until she has landed, so she never passes over the words.
+              from={desktop ? 0.6 : 0.9}
+              to={desktop ? 0.94 : 1}
+              x={desktop ? 60 : 0}
+              y={desktop ? 0 : 20}
               still={still}
               className="relative w-full max-w-[26rem] text-center lg:absolute lg:left-[calc(50%+min(19.5svh,12.4rem)+4.75rem)] lg:top-1/2 lg:w-[min(22vw,19.5rem)] lg:-translate-y-1/2 lg:text-left"
             >
@@ -490,7 +583,10 @@ export function ServiceSlider() {
           </div>
 
           {/* Index */}
-          <nav aria-label="Women's services" className="shell relative z-10 pb-6 lg:pb-8">
+          <nav
+            aria-label="Women's services"
+            className="shell relative z-10 pb-6 lg:pb-8"
+          >
             <Enter progress={handoff} from={0.7} to={1} y={36} still={still}>
               <motion.ol
                 style={{ opacity: staying }}
@@ -524,7 +620,12 @@ export function ServiceSlider() {
                       >
                         {item.number} {word(item.name)}
                       </span>
-                      <span className={cn("sr-only", index === active ? "lg:hidden" : "2xl:hidden")}>
+                      <span
+                        className={cn(
+                          "sr-only",
+                          index === active ? "lg:hidden" : "2xl:hidden",
+                        )}
+                      >
                         {item.number} {word(item.name)}
                       </span>
                     </button>

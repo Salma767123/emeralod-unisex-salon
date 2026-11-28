@@ -394,9 +394,9 @@ export function Header() {
                       <TransitionLink
                         href={link.href}
                         onClick={closeAll}
-                        className="flex items-baseline justify-between py-4"
+                        className="flex items-baseline justify-between py-3 sm:py-4"
                       >
-                        <span className="font-serif text-[2.6rem] leading-none tracking-[-0.02em]">
+                        <span className="font-serif text-[1.75rem] leading-none tracking-[-0.02em] sm:text-[2.4rem]">
                           {link.label}
                         </span>
                         <span className="text-[0.65rem] tracking-[0.2em] text-gold-400">
@@ -419,7 +419,7 @@ export function Header() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-full bg-gold-400 px-7 py-5 text-[0.72rem] font-medium uppercase tracking-[0.26em] text-emerald-950"
+                className="flex items-center justify-between rounded-full bg-gold-400 px-6 py-4 text-[0.68rem] sm:px-7 sm:py-5 sm:text-[0.72rem] font-medium uppercase tracking-[0.26em] text-emerald-950"
               >
                 Book on WhatsApp <span aria-hidden="true">→</span>
               </a>

@@ -176,7 +176,8 @@ plays them through (`src/components/women/`):
 4. **About + what to expect** (`AboutPanels`) — pinned: five coloured panels wait as spines at
    the right edge and slide across one after another, behind the bride, who stands between the
    statement and the panels for the whole section. (On phones there is no room for her there,
-   so she turns in the middle of the screen and fades as the section arrives.)
+   so the section opens with a screen of her own, where she arrives and stands fully visible
+   before the statement and panels follow.)
 5. **Wave** (`WaveBreak`) — service names on a curve, sped up by the scroll (`ui/CurvedMarquee`).
 6. **How an appointment goes + makeup highlights** (`AppointmentStack`) — pinned: three cards,
    one per step of an appointment (`appointmentSteps` in `content/women.ts`), slide up and stack

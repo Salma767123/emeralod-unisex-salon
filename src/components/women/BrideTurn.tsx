@@ -9,7 +9,13 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import { FRAME_BACKDROP } from "@/components/women/BridePortrait";
 import { clamp, easeInOut, OUTRO, through } from "@/components/women/handoff";
 import {
@@ -28,10 +34,16 @@ import { useDesktop } from "@/lib/use-desktop";
 /** Box with the proportions of "her box" in the sequence (560 × 780). */
 export const TURN_ASPECT = "aspect-[560/780]";
 /** Every frame ends at her hip; the mask fades that edge out. */
-export const TURN_MASK = "[mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]";
+export const TURN_MASK =
+  "[mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]";
 /** Where she stands once she has arrived in the About section. */
+/**
+ * Height of her own screen on phones: room for the heading, then exactly her height
+ * (the `h-[min(70svh,122vw)]` below), so there is no empty band between the two.
+ */
+export const PHONE_SCREEN = "calc(10rem + min(70svh, 122vw))";
 export const TURN_SLOT =
-  "absolute bottom-0 left-1/2 h-[54svh] -translate-x-1/2 lg:left-[42.5vw] lg:h-[min(62svh,40vw)]";
+  "absolute bottom-0 left-1/2 h-[min(70svh,122vw)] -translate-x-1/2 lg:left-[42.5vw] lg:h-[min(62svh,40vw)]";
 
 /** A frame is wider than her box: this places it so the box shows its middle. */
 const OVERHANG = {
@@ -40,7 +52,15 @@ const OVERHANG = {
 } as const;
 
 /** One frame of the turn as a still, laid out exactly as the canvas draws it. */
-function Still({ src, alt, eager = false }: { src: string; alt: string; eager?: boolean }) {
+function Still({
+  src,
+  alt,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  eager?: boolean;
+}) {
   return (
     <Image
       src={src}
@@ -128,10 +148,15 @@ type Geometry = {
  * handed over once she is out. Her starting box is measured from the frame
  * itself (`[data-turn-frame]`).
  *
- * Phones have no room for her beside the About text, so there she turns in
- * the middle of the screen and fades as the section arrives.
+ * Phones have no room for her beside the About text. There the section opens
+ * with a screen that is hers alone (see AboutPanels): she arrives in it, stands
+ * fully visible, and scrolls away with it like the rest of the page.
  */
-export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> }) {
+export function BrideTurn({
+  section,
+}: {
+  section: RefObject<HTMLElement | null>;
+}) {
   const outer = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -166,11 +191,16 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
       const originY = frameBox.height / 2 / scale;
       geometry.current = {
         // The About section starts where the slider ends; the slider lets go one screen before that.
-        start: sectionEl.getBoundingClientRect().top + window.scrollY - rise - outro,
+        start:
+          sectionEl.getBoundingClientRect().top + window.scrollY - rise - outro,
         outro,
         rise,
         tx: frameBox.left - pinnedBox.left + frameBox.width / 2 - centreX,
-        ty: frameBox.top - pinnedBox.top + frameBox.height / 2 - (boxEl.offsetTop + originY),
+        ty:
+          frameBox.top -
+          pinnedBox.top +
+          frameBox.height / 2 -
+          (boxEl.offsetTop + originY),
         scale,
         originY,
         radius: width / 2,
@@ -192,8 +222,9 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
   }, [section, measured]);
 
   // Scroll distance since she started to leave, in px (negative before).
-  const travelled = useTransform<number, number>([scrollY, measured], ([scroll]) =>
-    geometry.current ? scroll - geometry.current.start : -1,
+  const travelled = useTransform<number, number>(
+    [scrollY, measured],
+    ([scroll]) => (geometry.current ? scroll - geometry.current.start : -1),
   );
   /** 0–1 while she steps out of the frame. */
   const stepped = (px: number) => {
@@ -214,13 +245,22 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
     const toCentre = geo.tx + (geo.centre - geo.tx) * out;
     return toCentre * (1 - easeInOut(through(risen(px), 0.3, 0.98)));
   });
-  const y = useTransform(travelled, (px) => (geometry.current?.ty ?? 0) * (1 - stepped(px)));
+  const y = useTransform(
+    travelled,
+    (px) => (geometry.current?.ty ?? 0) * (1 - stepped(px)),
+  );
   const scale = useTransform(travelled, (px) => {
     const from = geometry.current?.scale ?? 1;
     // She comes forward a touch while she turns.
-    return (from + (1 - from) * stepped(px)) * (1 + 0.05 * Math.sin(Math.PI * risen(px)));
+    return (
+      (from + (1 - from) * stepped(px)) *
+      (1 + 0.05 * Math.sin(Math.PI * risen(px)))
+    );
   });
-  const rotate = useTransform(travelled, (px) => (geometry.current?.tilt ?? 0) * (1 - stepped(px)));
+  const rotate = useTransform(
+    travelled,
+    (px) => (geometry.current?.tilt ?? 0) * (1 - stepped(px)),
+  );
   const clipPath = useTransform(travelled, (px) => {
     const geo = geometry.current;
     // Measured straight from the scroll, not from the eased step: the crop has
@@ -236,17 +276,15 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
   const originY = useTransform(measured, () =>
     geometry.current ? `${geometry.current.originY.toFixed(2)}px` : "50%",
   );
-  const opacity = useTransform(travelled, (px) => (desktop ? 1 : 1 - through(risen(px), 0.36, 0.52)));
 
   // The turn: which moment of it the scroll has reached, 0–1. It starts as she
   // is stepping out, so the two movements run into each other, and is spread
-  // evenly over the scroll from there. On phones it has to finish sooner: she
-  // is gone before the About text reaches her.
+  // evenly over the scroll from there.
   const aimed = useTransform(travelled, (px) => {
     const geo = geometry.current;
     if (!geo) return 0;
     const from = 0.35 * geo.outro;
-    const span = 0.65 * geo.outro + (desktop ? 0.9 : 0.4) * geo.rise;
+    const span = 0.65 * geo.outro + 0.9 * geo.rise;
     return clamp((px - from) / span);
   });
   // A little weight: she follows the scroll, and coasts for a moment when it stops.
@@ -257,7 +295,9 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
     const element = canvas.current;
     const watched = outer.current;
     if (!element || !watched) return;
-    const made = createTurnPlayer(element, desktop ? "large" : "small", () => setPainted(true));
+    const made = createTurnPlayer(element, desktop ? "large" : "small", () =>
+      setPainted(true),
+    );
     if (!made) return;
     player.current = made;
     made.draw(turn.get());
@@ -289,14 +329,23 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
 
   return (
     // A rail from the moment she leaves the frame to the end of the About
-    // section; its child stays pinned to the screen for all of it.
+    // section (on phones, to the end of her own opening screen); its child
+    // stays pinned to the screen for all of it.
     <div
       ref={outer}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-20"
-      style={{ top: `-${100 + OUTRO}svh` }}
+      className="pointer-events-none absolute inset-x-0 z-20 h-(--phone-rail) lg:bottom-0 lg:h-auto"
+      style={
+        {
+          top: `-${100 + OUTRO}svh`,
+          "--phone-rail": `calc(${100 + OUTRO}svh + ${PHONE_SCREEN})`,
+        } as CSSProperties
+      }
     >
-      <div ref={rail} className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
+      <div
+        ref={rail}
+        className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden"
+      >
         <motion.div
           ref={box}
           style={{
@@ -305,7 +354,6 @@ export function BrideTurn({ section }: { section: RefObject<HTMLElement | null> 
             scale,
             rotate,
             clipPath,
-            opacity,
             originX: 0.5,
             originY,
             visibility: away ? "visible" : "hidden",
