@@ -1,4 +1,4 @@
-import { men, salon } from "@/lib/images";
+import { men, salon, tamil } from "@/lib/images";
 import type { GalleryItem, Service } from "./women";
 
 /* ── Services ─────────────────────────────────────────────────────── */
@@ -11,9 +11,9 @@ export const menServices: Service[] = [
     badge: "Cut",
     blurb:
       "A cut shaped to your head, your hair type and how you actually style it in the morning.",
-    image: men.approachStylist,
-    alt: "Bearded stylist in black cutting a seated client's hair with comb and scissors",
-    focus: "70% 22%",
+    image: men.classicQuiff,
+    alt: "Side view of a young man with a high textured cut, tapered sides and a full beard",
+    focus: "50% 12%",
   },
   {
     id: "hair-styling",
@@ -22,9 +22,9 @@ export const menServices: Service[] = [
     badge: "Style",
     blurb:
       "Blow-dried, set and finished for the day or the event, with a quick lesson on recreating it at home.",
-    image: men.styleProfile,
-    alt: "Profile of a young man with a sharply styled quiff and a clean fade, wearing a tuxedo",
-    focus: "45% 25%",
+    image: men.stripedShirt,
+    alt: "Young man with a voluminous styled quiff, seated in a striped shirt",
+    focus: "55% 12%",
   },
   {
     id: "beard-trimming-styling",
@@ -33,9 +33,9 @@ export const menServices: Service[] = [
     badge: "Beard",
     blurb:
       "Lines cleaned, length balanced and the shape matched to your face. From stubble to a full beard.",
-    image: men.beardScissors,
-    alt: "Close view of scissors trimming the edge of a man's beard",
-    focus: "55% 45%",
+    image: men.plaidProfile,
+    alt: "Profile of a man with a neatly lined, trimmed beard",
+    focus: "50% 18%",
   },
   {
     id: "hair-wash-conditioning",
@@ -77,9 +77,9 @@ export const menServices: Service[] = [
     badge: "Care",
     blurb:
       "Targeted care for hair that needs more than a wash. We look at its condition first, then recommend what suits it.",
-    image: men.treatmentWaves,
-    alt: "Man with long, glossy wavy hair and a groomed beard, hand resting at his temple",
-    focus: "45% 25%",
+    image: men.beardMaroonShirt,
+    alt: "Young man with thick, glossy swept-back hair looking over his shoulder",
+    focus: "45% 12%",
   },
   {
     id: "professional-grooming",
@@ -88,9 +88,9 @@ export const menServices: Service[] = [
     badge: "Finish",
     blurb:
       "The finishing work: a tidy neckline, sharp edges and a put-together look before an interview, a function or your own wedding.",
-    image: men.groomedSuit,
-    alt: "Man with neatly styled hair and a trimmed beard fastening his grey suit jacket",
-    focus: "50% 22%",
+    image: men.greyShirt,
+    alt: "Well-groomed young man with a neat quiff and beard in a grey shirt",
+    focus: "55% 24%",
   },
 ];
 
@@ -100,23 +100,23 @@ export const menHighlights = [
   {
     title: "Modern hairstyles",
     text: "Texture, fades and movement. Current, without trying too hard.",
-    image: men.curlyStudio,
-    alt: "Studio portrait of a young man with defined curly hair",
-    focus: "50% 30%",
+    image: men.modernStyle,
+    alt: "Young man with a textured, swept-up haircut and trimmed beard, seated against a pale wall",
+    focus: "50% 18%",
   },
   {
     title: "Classic hairstyles",
     text: "Side parts, slick-backs and scissor cuts that have never needed a trend.",
-    image: men.suitPortrait,
-    alt: "Man in a dark suit with slicked-back hair, hand resting on his chin",
-    focus: "50% 25%",
+    image: men.classicQuiff,
+    alt: "Man with a high swept-back quiff, full beard and glasses in an olive shirt, seen in profile",
+    focus: "50% 22%",
   },
   {
     title: "Beard styling",
     text: "A beard should frame the face. We shape the line first, then the length.",
-    image: men.beardRed,
-    alt: "Man with a full, shaped beard having his hair cut",
-    focus: "50% 40%",
+    image: men.beardMaroonShirt,
+    alt: "Man with a shaped dark beard and swept-up hair in a maroon shirt, looking over his shoulder",
+    focus: "50% 14%",
   },
   {
     title: "Hair transformations",
@@ -138,9 +138,9 @@ export const menHighlights = [
 
 export const menGallery: GalleryItem[] = [
   {
-    image: men.mirrorCheck,
-    alt: "Bearded man checking his beard line in the salon mirror",
-    caption: "Checking the line",
+    image: tamil.mYoungSuit,
+    alt: "Young man with a styled quiff and full groomed beard in a navy suit",
+    caption: "Beard, shaped",
     category: "Beard",
   },
   {
@@ -156,8 +156,8 @@ export const menGallery: GalleryItem[] = [
     category: "Cut",
   },
   {
-    image: men.finishPortrait,
-    alt: "Man with swept-back hair and a short beard in a navy shirt, hands pressed together",
+    image: tamil.mYoungStudio,
+    alt: "Young man with a swept-up fade and trimmed beard in a dark shirt, studio portrait",
     caption: "The finish",
     category: "Style",
   },
@@ -168,15 +168,15 @@ export const menGallery: GalleryItem[] = [
     category: "Grooming",
   },
   {
-    image: men.studioDark,
-    alt: "Studio portrait of a bearded man in a dark shirt",
+    image: men.stripedShirt,
+    alt: "Smiling bearded man with a swept-up quiff in a striped blue shirt and light jeans",
     caption: "Clean and composed",
     category: "Style",
   },
   {
-    image: men.suitCouch,
-    alt: "Man with a top knot and a long, shaped beard seated in a pale suit",
-    caption: "Suited and groomed",
+    image: men.plaidProfile,
+    alt: "Man with textured swept hair and a trimmed beard in an open plaid shirt, seen in profile",
+    caption: "Textured and easy",
     category: "Style",
   },
   {
@@ -192,10 +192,22 @@ export const menGallery: GalleryItem[] = [
     category: "Grooming",
   },
   {
-    image: men.freshSmart,
-    alt: "Smiling man with a sharp fresh cut and trimmed beard, in a black shirt",
+    image: tamil.mShadesProfile,
+    alt: "Young man with a styled quiff and trimmed beard wearing sunglasses, seen in profile",
     caption: "Fresh from the chair",
     category: "Cut",
+  },
+  {
+    image: men.classicQuiff,
+    alt: "Man with a high swept-back quiff, full beard and glasses in an olive shirt, seen in profile",
+    caption: "Classic quiff",
+    category: "Style",
+  },
+  {
+    image: men.beardMaroonShirt,
+    alt: "Man with a shaped dark beard and swept-up hair in a maroon shirt, looking over his shoulder",
+    caption: "Sharp beard line",
+    category: "Beard",
   },
   {
     image: salon.tanChairs,

@@ -10,6 +10,13 @@
 // Women's edit: lifted from studio photographs, edges refined by hand.
 import brideEmerald from "@/assets/images/cutouts/bride-emerald.webp";
 import brideHero from "@/assets/images/cutouts/bride-hero.png";
+// Tamil bride in a gold silk saree, cut out from Pexels 11826648 (see IMAGE-CREDITS.md).
+import brideGold from "@/assets/images/cutouts/bride-gold.png";
+// The owner's chosen hero bride (women/download.png): ML-upscaled 2x, background removed, edges cleaned.
+import brideSilkSmile from "@/assets/images/cutouts/bride-silk-smile-hd.webp";
+// AI-generated (ChatGPT / gpt-image-1, per the file's own Content Credentials) — the owner asked
+// for it to be used anyway after being told; background removed, ML-upscaled 2x, edges cleaned.
+import brideFrontal from "@/assets/images/cutouts/bride-frontal-hd.webp";
 import jhumka from "@/assets/images/cutouts/jhumka.webp";
 import lipstickRed from "@/assets/images/cutouts/lipstick-red.webp";
 import brushPowderBlack from "@/assets/images/cutouts/brush-powder-black.webp";
@@ -39,7 +46,14 @@ import brideOliveVeil from "@/assets/images/women/bride-olive-veil.jpg";
 // Services
 import receptionJewel from "@/assets/images/women/reception-jewel.jpg";
 import engagementKundan from "@/assets/images/women/engagement-kundan.jpg";
+import engagementLook from "@/assets/images/women/eng.jpg";
+import receptionLook from "@/assets/images/women/engg.jpg";
 import bridesmaidsSteps from "@/assets/images/women/bridesmaids-steps.jpg";
+import bridesmaidsSarees from "@/assets/images/women/maid.jpg";
+import linerDetail from "@/assets/images/women/detail.jpg";
+import lipTouch from "@/assets/images/women/touch.jpg";
+import naturalGlow from "@/assets/images/women/natural.jpg";
+import partyBronze from "@/assets/images/women/nit.jpg";
 import partyBlackSaree from "@/assets/images/women/party-black-saree.jpg";
 import partyModern from "@/assets/images/women/party-modern.jpg";
 import photoshootSaree from "@/assets/images/women/photoshoot-saree.jpg";
@@ -68,13 +82,22 @@ import brideHeritageEyes from "@/assets/images/women/bride-heritage-eyes.jpg";
 import tealBrideFront from "@/assets/images/women/teal-bride-front.jpg";
 import tealBrideBack from "@/assets/images/women/teal-bride-back.jpg";
 import tealBrideWide from "@/assets/images/women/teal-bride-wide.jpg";
-import sareeClassic from "@/assets/images/women/saree-classic.jpg";
 import friendsGarden from "@/assets/images/women/friends-garden.jpg";
+import bride from "@/assets/images/women/bride.jpg";
+import newLook from "@/assets/images/women/new.jpg";
+import party from "@/assets/images/women/party.jpg";
+import partyGlam from "@/assets/images/women/party-cropped.webp";
 // Hair
 import hairJasminePearls from "@/assets/images/women/hair-jasmine-pearls.jpg";
 import hairFloralUpdo from "@/assets/images/women/hair-floral-updo.jpg";
 import hairJasmineBack from "@/assets/images/women/hair-jasmine-back.jpg";
 import hairUpdo from "@/assets/images/women/hair-updo.jpg";
+// Gallery additions supplied by the owner
+import eyesCloseUp from "@/assets/images/women/7640.jpg";
+import flowerPink from "@/assets/images/women/2149461708.jpg";
+import hairCurls from "@/assets/images/women/9806.jpg";
+import hairGarland from "@/assets/images/women/hair.jpg";
+import hairLongBraid from "@/assets/images/women/hair2.jpg";
 
 // ── Salon ───────────────────────────────────────────────────────────
 import goldMirror from "@/assets/images/salon/gold-mirror.jpg";
@@ -130,6 +153,13 @@ import finishGroom from "@/assets/images/men/finish-groom.jpg";
 import finishMirror from "@/assets/images/men/finish-mirror.jpg";
 import freshChair from "@/assets/images/men/fresh-chair.jpg";
 import freshSmart from "@/assets/images/men/fresh-smart.jpg";
+import modernStyle from "@/assets/images/men/modern-style.jpg";
+import greyShirt from "@/assets/images/men/grey-shirt.png";
+import watchCheck from "@/assets/images/men/men.jpg";
+import plaidProfile from "@/assets/images/men/menn.jpg";
+import classicQuiff from "@/assets/images/men/cut.jpg";
+import beardMaroonShirt from "@/assets/images/men/test.jpg";
+import stripedShirt from "@/assets/images/men/cutt.jpg";
 import transformationProfile from "@/assets/images/men/transformation-profile.jpg";
 import barbershopTall from "@/assets/images/men/barbershop-tall.jpg";
 import barbershopChair from "@/assets/images/men/barbershop-chair.jpg";
@@ -160,6 +190,9 @@ import interiorGreen from "@/assets/images/men/interior-green.jpg";
 export const cut = {
   brideEmerald,
   brideHero,
+  brideGold,
+  brideSilkSmile,
+  brideFrontal,
   jhumka,
   lipstickRed,
   brushPowderBlack,
@@ -181,6 +214,17 @@ export const cut = {
 };
 
 export const women = {
+  bride,
+  newLook,
+  party,
+  partyGlam,
+  engagementLook,
+  receptionLook,
+  eyesCloseUp,
+  flowerPink,
+  hairCurls,
+  hairGarland,
+  hairLongBraid,
   brideEmeraldSmile,
   brideEmeraldLashes,
   brideEmeraldGlance,
@@ -188,6 +232,11 @@ export const women = {
   receptionJewel,
   engagementKundan,
   bridesmaidsSteps,
+  bridesmaidsSarees,
+  linerDetail,
+  lipTouch,
+  naturalGlow,
+  partyBronze,
   partyBlackSaree,
   partyModern,
   photoshootSaree,
@@ -213,7 +262,6 @@ export const women = {
   tealBrideFront,
   tealBrideBack,
   tealBrideWide,
-  sareeClassic,
   friendsGarden,
   hairJasminePearls,
   hairFloralUpdo,
@@ -232,6 +280,10 @@ export const salon = {
 };
 
 export const men = {
+  plaidProfile,
+  classicQuiff,
+  beardMaroonShirt,
+  stripedShirt,
   heroPortrait,
   suitPortrait,
   haircutScissors,
@@ -275,6 +327,9 @@ export const men = {
   finishMirror,
   freshChair,
   freshSmart,
+  modernStyle,
+  greyShirt,
+  watchCheck,
   transformationProfile,
   barbershopTall,
   barbershopChair,
@@ -301,4 +356,57 @@ export const men = {
   toolsFlat,
   hotTowel,
   interiorGreen,
+};
+
+// ── Tamil / South Indian portraits (as labelled by their source) ─────
+import wStudioSaree from "@/assets/images/tamil/w-studio-saree.jpg";
+import wSilkSmile from "@/assets/images/tamil/w-silk-smile.jpg";
+import wPurpleSmile from "@/assets/images/tamil/w-purple-smile.jpg";
+import wPartyPink from "@/assets/images/tamil/w-party-pink.jpg";
+import wColourEyes from "@/assets/images/tamil/w-colour-eyes.jpg";
+import wBoldEyes from "@/assets/images/tamil/w-bold-eyes.jpg";
+import wReceptionGold from "@/assets/images/tamil/w-reception-gold.jpg";
+import wStudioMaroon from "@/assets/images/tamil/w-studio-maroon.jpg";
+import wYellowSunset from "@/assets/images/tamil/w-yellow-sunset.jpg";
+import wBrideGarland from "@/assets/images/tamil/w-bride-garland.jpg";
+import wGoldDetail from "@/assets/images/tamil/w-gold-detail.jpg";
+import wGreenSaree from "@/assets/images/tamil/w-green-saree.jpg";
+import wBridePink from "@/assets/images/tamil/w-bride-pink.jpg";
+import wBlackStudio from "@/assets/images/tamil/w-black-studio.jpg";
+import mStudioSmile from "@/assets/images/tamil/m-studio-smile.jpg";
+import mShadesProfile from "@/assets/images/tamil/m-shades-profile.jpg";
+import mBeardShades from "@/assets/images/tamil/m-beard-shades.jpg";
+import mBeardBlack from "@/assets/images/tamil/m-beard-black.jpg";
+import mBeardBw from "@/assets/images/tamil/m-beard-bw.jpg";
+import mCasualSit from "@/assets/images/tamil/m-casual-sit.jpg";
+import mSalonFade from "@/assets/images/tamil/m-salon-fade.jpg";
+import mYoungStudio from "@/assets/images/tamil/m-young-studio.jpg";
+import mYoungSuit from "@/assets/images/tamil/m-young-suit.jpg";
+import mYoungDenim from "@/assets/images/tamil/m-young-denim.jpg";
+
+export const tamil = {
+  mSalonFade,
+  mYoungStudio,
+  mYoungSuit,
+  mYoungDenim,
+  wSilkSmile,
+  wPurpleSmile,
+  wPartyPink,
+  wColourEyes,
+  wBoldEyes,
+  wReceptionGold,
+  wStudioSaree,
+  wStudioMaroon,
+  wYellowSunset,
+  wBrideGarland,
+  wGoldDetail,
+  wGreenSaree,
+  wBridePink,
+  wBlackStudio,
+  mStudioSmile,
+  mShadesProfile,
+  mBeardShades,
+  mBeardBlack,
+  mBeardBw,
+  mCasualSit,
 };

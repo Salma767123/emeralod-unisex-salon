@@ -15,6 +15,17 @@ altered. (`jhumka.webp`: the display prop behind the earrings was erased along w
 
 | File | Source |
 | --- | --- |
+| `women/eng.jpg` | supplied by the salon (source and licence not recorded here) |
+| `men/grey-shirt.png` | supplied by the salon (source and licence not recorded here) |
+| `men/men.jpg` | supplied by the salon; watermarked "Focus Queen", permission to publish not recorded |
+| `women/party.jpg` | supplied by the salon (source and licence not recorded here) |
+| `women/maid.jpg` | supplied by the salon (source and licence not recorded here) |
+| `women/detail.jpg` | supplied by the salon; carries an "FZF" mark, permission to publish not recorded |
+| `women/touch.jpg` | supplied by the salon; carries an "ASHOKARSH" mark, permission to publish not recorded |
+| `women/natural.jpg` | supplied by the salon (source and licence not recorded here) |
+| `women/nit.jpg` | supplied by the salon (source and licence not recorded here) |
+| `women/engg.jpg` | supplied by the salon (source and licence not recorded here) |
+| `women/rep.jpg` | not used on the site: watermarked "Gaur Films Photography", permission to publish not recorded |
 | `men/barber-dark.jpg` | https://www.pexels.com/photo/5970246/ |
 | `men/barbershop-chair.jpg` | https://www.pexels.com/photo/3998428/ |
 | `men/barbershop-tall.jpg` | https://www.pexels.com/photo/3998407/ |
@@ -49,6 +60,7 @@ altered. (`jhumka.webp`: the display prop behind the earrings was erased along w
 | `men/fresh-polo.jpg` | https://www.pexels.com/photo/16098664/ (not currently shown on the site) |
 | `men/fresh-chair.jpg` | https://www.pexels.com/photo/3916362/ (not currently shown on the site) |
 | `men/fresh-smart.jpg` | https://www.pexels.com/photo/7580994/ |
+| `men/modern-style.jpg` | https://www.pexels.com/photo/7089664/ |
 | `men/salon-floor.jpg` | https://www.pexels.com/photo/2307047/ |
 | `men/salon-wide.jpg` | https://www.pexels.com/photo/19664876/ |
 | `men/finish-groom.jpg` | https://www.pexels.com/photo/18035526/ (not currently shown on the site) |
@@ -204,5 +216,71 @@ her profile intact against the pale studio wall. One retouch was made: in frames
 swings away from her body and the studio wall shows through the gap. Cut out, that gap was a hole
 through which the page showed, so it has been painted closed with fabric colour and pleat texture
 taken from the dupatta beside it. Apart from that, nothing was added to or removed from her.
+All frames were later sharpened (fine detail and local contrast, inside the figure only; the cut-out
+outlines are unchanged). The footage is 1080 × 1920, the highest resolution Pexels offers for it, so
+this is as clear as these frames get.
 Pexels videos are covered by the same [Pexels License](https://www.pexels.com/license/) as the
 photographs. Like the photographs, this is representative stock footage, not a client of the salon.
+
+## Tamil / South Indian portraits
+
+Chosen because the source page itself labels the photograph Tamil Nadu, Chennai, Coimbatore or South
+Indian. That label is the only evidence of where the sitter is from.
+
+| File | Source |
+| --- | --- |
+| `tamil/w-studio-saree.jpg` | https://www.pexels.com/photo/9419002/ |
+| `tamil/w-studio-maroon.jpg` | https://www.pexels.com/photo/15256094/ |
+| `tamil/w-yellow-sunset.jpg` | https://www.pexels.com/photo/18685521/ |
+| `tamil/w-bride-garland.jpg` | https://www.pexels.com/photo/17841215/ |
+| `tamil/w-gold-detail.jpg` | https://www.pexels.com/photo/20493946/ |
+| `tamil/w-green-saree.jpg` | https://www.pexels.com/photo/34474047/ |
+| `tamil/w-bride-pink.jpg` | https://www.pexels.com/photo/30458566/ |
+| `tamil/w-black-studio.jpg` | https://www.pexels.com/photo/33718198/ |
+| `tamil/m-studio-smile.jpg` | https://www.pexels.com/photo/19332636/ |
+| `tamil/m-shades-profile.jpg` | https://www.pexels.com/photo/35342175/ |
+| `tamil/m-beard-shades.jpg` | https://www.pexels.com/photo/38726167/ |
+| `tamil/m-beard-black.jpg` | https://www.pexels.com/photo/38726166/ |
+| `tamil/m-beard-bw.jpg` | https://www.pexels.com/photo/38858169/ |
+| `tamil/m-casual-sit.jpg` | https://www.pexels.com/photo/11716455/ |
+| `tamil/m-salon-fade.jpg` | https://www.pexels.com/photo/17164029/ |
+| `tamil/m-young-studio.jpg` | https://www.pexels.com/photo/11612105/ |
+| `tamil/m-young-suit.jpg` | https://www.pexels.com/photo/5728023/ (bottom trimmed) |
+| `tamil/m-young-denim.jpg` | https://www.pexels.com/photo/29508945/ (bottom trimmed) |
+| `tamil/w-reception-gold.jpg` | https://www.pexels.com/photo/11826648/ |
+| `cutouts/bride-gold.png` | https://www.pexels.com/photo/11826648/ (background removed, edge cleaned; the hero bride) |
+| `tamil/w-silk-smile.jpg` | https://www.pexels.com/photo/28054616/ |
+| `tamil/w-purple-smile.jpg` | https://www.pexels.com/photo/28099041/ (labelled Kanniyakumari) |
+| `tamil/w-party-pink.jpg` | https://www.pexels.com/photo/6594747/ (labelled Chennai; cropped to portrait) |
+| `tamil/w-colour-eyes.jpg` | https://www.pexels.com/photo/9419289/ (labelled Chennai) |
+| `tamil/w-bold-eyes.jpg` | https://www.pexels.com/photo/15099755/ (labelled South Indian) |
+
+## Gallery photos supplied by the owner
+
+Source and licence not recorded. Confirm the right to use them before publishing.
+
+| File |
+| --- |
+| `women/7640.jpg` |
+| `women/2149461708.jpg` |
+| `women/9806.jpg` |
+| `women/hair.jpg` |
+| `women/hair2.jpg` |
+| `men/menn.jpg` |
+| `men/cut.jpg` |
+| `men/test.jpg` |
+| `men/cutt.jpg` |
+| `women/download.png` (photo credit in the image: Shabeer Zyed Photography) |
+| `cutouts/bride-silk-smile-hd.webp` (from `women/download.png`: upscaled 2x, background removed; no longer used on the site) |
+
+## AI-generated images
+
+`women/Frontal Indian Bridal Portrait Cutout.png` is **not a photograph**: its own embedded
+Content Credentials name `ChatGPT` / `gpt-image-1` as the generator
+(`digitalSourceType: trainedAlgorithmicMedia`). The woman it shows does not exist. It was not a
+real cutout either — the "transparent" checkerboard around her was painted-on pixels, no alpha
+channel. The owner was told this and asked to use it anyway.
+
+| File | Note |
+| --- | --- |
+| `cutouts/bride-frontal-hd.webp` | From `women/Frontal Indian Bridal Portrait Cutout.png`: upscaled 2x; background removed. The source drew her loose curls and earring fringe half see-through over its fake checkerboard. Head: matted by colour (colourless = checkerboard) and smoothed. Loose curls on her right temple: keyed strand by strand from how brown each pixel is, with washed-out pixels repainted in the brown of the strands beside them (no pixel of her face, earring or necklace is touched by this step). Body outline smoothed and pulled just inside the source's pale rim; the tip of one elbow, cut off by the source's edge, rebuilt from the arm's own pixels; slight form shading at the silhouette. **The hero bride.** |

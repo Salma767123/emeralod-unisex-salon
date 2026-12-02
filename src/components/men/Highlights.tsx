@@ -38,7 +38,7 @@ function Card({ index, progress, item }: CardProps) {
       <motion.article
         style={{ scale }}
         className={cn(
-          "group/card relative mb-6 grid h-[76svh] min-h-[540px] origin-top grid-rows-[55%_45%] overflow-hidden lg:grid-cols-2 lg:grid-rows-1",
+          "group/card relative mb-6 grid h-[76svh] min-h-[540px] origin-top grid-rows-[minmax(0,1fr)_auto] overflow-hidden lg:grid-cols-2 lg:grid-rows-1",
           tones[index],
         )}
       >
@@ -49,11 +49,11 @@ function Card({ index, progress, item }: CardProps) {
             fill
             sizes="(min-width: 1024px) 46vw, 92vw"
             placeholder="blur"
-            className="object-cover grayscale contrast-[1.05] transition-[filter,transform] duration-[1200ms] ease-silk group-hover/card:scale-[1.03] group-hover/card:grayscale-0"
+            className="object-cover grayscale contrast-[1.05] transition-[filter,transform] duration-[1200ms] ease-silk group-hover/card:scale-[1.03] group-hover/card:grayscale-0 max-lg:grayscale-0 [@media(hover:none)]:grayscale-0"
             style={{ objectPosition: item.focus }}
           />
         </div>
-        <div className="relative flex flex-col justify-between p-7 lg:p-14">
+        <div className="relative flex flex-col justify-between gap-4 p-6 lg:p-14">
           <p className="flex items-baseline justify-between text-[0.66rem] font-medium uppercase tracking-[0.28em] opacity-70">
             <span>Highlight</span>
             <span>

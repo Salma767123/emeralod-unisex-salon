@@ -35,7 +35,7 @@ export const HERO_ARCH_BOX =
   "absolute bottom-0 left-1/2 h-[43svh] w-[min(58vw,17rem)] -translate-x-1/2 lg:h-[60svh] lg:w-[min(27vw,25rem)]";
 
 /** Box of the bride in the hero, shared by the hero's copy and the travelling one. */
-export const HERO_BRIDE_BOX = "absolute bottom-0 left-1/2 h-[48svh] -translate-x-1/2 lg:h-[70svh]";
+export const HERO_BRIDE_BOX = "absolute bottom-0 left-1/2 h-[44svh] -translate-x-1/2 lg:h-[63svh]";
 
 export const clamp = (value: number) => Math.min(1, Math.max(0, value));
 /** How far `value` has got through the stretch from `from` to `to`, 0–1. */

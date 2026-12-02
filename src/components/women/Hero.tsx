@@ -4,7 +4,12 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { FloatScene, type FloatItem } from "@/components/ui/FloatScene";
-import { bride, BRIDE_ASPECT, BRIDE_MASK } from "@/components/women/BridePortrait";
+import {
+  bride,
+  BRIDE_ASPECT,
+  BRIDE_MASK,
+  BrideShadow,
+} from "@/components/women/BridePortrait";
 import {
   BEATS,
   easeOut,
@@ -200,12 +205,13 @@ export function WomenHero() {
             animate={ready ? { opacity: 1, y: "0%" } : { opacity: 0, y: "9%" }}
             transition={{ duration: 1.5, ease: silk, delay: ready ? 0.2 : 0 }}
           >
+            <BrideShadow />
             <Image
               src={bride.src}
               alt={bride.alt}
               fill
               preload
-              quality={85}
+              quality={bride.quality}
               sizes={bride.sizes}
               className={cn("object-cover", BRIDE_MASK)}
             />

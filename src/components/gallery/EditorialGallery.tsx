@@ -1,21 +1,77 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useScroll,
   useSpring,
+  useTransform,
 } from "motion/react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Lightbox } from "@/components/gallery/Lightbox";
-import { SectionIntro } from "@/components/ui/SectionIntro";
+import { Reveal } from "@/components/ui/Reveal";
+import { SplitText } from "@/components/ui/SplitText";
+import { Tag } from "@/components/ui/Tag";
 import type { GalleryItem } from "@/content/women";
 import { cn } from "@/lib/cn";
 import { justifyRows } from "@/lib/justified-rows";
-import { silk } from "@/lib/motion";
+import { back, curtain, inView, silk } from "@/lib/motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { items: GalleryItem[] };
+
+/**
+ * A tile's photograph. It drifts a little inside its frame as the page scrolls,
+ * and when the tile first comes into view it settles back from a closer crop.
+ */
+function TileImage({
+  src,
+  alt,
+  sizes,
+}: {
+  src: StaticImageData;
+  alt: string;
+  sizes: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, (value) =>
+    reduce ? "0%" : `${(value - 0.5) * 9}%`,
+  );
+
+  return (
+    <span ref={ref} className="absolute inset-0 block">
+      {/* Taller than the frame by the distance it drifts, so no edge ever shows. */}
+      <motion.span
+        style={{ y }}
+        className="absolute -inset-y-[5%] inset-x-0 block"
+      >
+        <motion.span
+          className="absolute inset-0 block"
+          variants={{
+            hidden: { scale: 1.28 },
+            show: { scale: 1, transition: { duration: 1.6, ease: silk } },
+          }}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            placeholder="blur"
+            className="object-cover transition-transform duration-[1400ms] ease-silk group-hover/tile:scale-[1.07]"
+          />
+        </motion.span>
+      </motion.span>
+    </span>
+  );
+}
 
 /**
  * Women's gallery: justified rows, filterable by category. Every photograph
@@ -32,6 +88,7 @@ export function EditorialGallery({ items }: Props) {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
   const [hovering, setHovering] = useState(false);
+  const reduce = useReducedMotion();
   const visible = useMemo(
     () =>
       filter === "All"
@@ -87,36 +144,78 @@ export function EditorialGallery({ items }: Props) {
   return (
     <section id="gallery" className="relative bg-cream-100 py-24 lg:py-32">
       <div className="shell">
-        <SectionIntro
-          eyebrow="Salon gallery"
-          lines={["Faces, hair", <em key="r">&amp; the room.</em>]}
-        >
-          A look through makeup, hairstyling, grooming and the space itself.
-          Select any photograph to see it larger.
-        </SectionIntro>
+        <div className="grid items-end gap-x-10 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <Tag tone="gold">Salon gallery</Tag>
+            </Reveal>
+            <SplitText
+              as="h2"
+              spread={0.5}
+              className="display mt-6 text-[clamp(2rem,3.8vw,3.6rem)]"
+              lines={[
+                ["Faces, hair"],
+                [{ text: "& the room.", className: "italic text-gold-600" }],
+              ]}
+            />
+          </div>
+          <motion.p
+            className="max-w-md text-[1.06rem] leading-relaxed lg:col-span-4 lg:pb-3"
+            initial={{ opacity: 0, x: 60 }}
+            whileInView={{ opacity: 0.75, x: 0 }}
+            viewport={inView}
+            transition={{ duration: 1.1, ease: silk, delay: 0.25 }}
+          >
+            A look through makeup, hairstyling, grooming and the space itself.
+            Select any photograph to see it larger.
+          </motion.p>
+        </div>
 
-        <div
+        <motion.div
           role="group"
           aria-label="Filter gallery"
           className="mt-12 flex flex-wrap gap-2.5"
+          initial="hidden"
+          whileInView="show"
+          viewport={inView}
+          transition={{ staggerChildren: 0.08, delayChildren: 0.2 }}
         >
           {categories.map((category) => (
-            <button
+            <motion.button
               key={category}
               type="button"
               aria-pressed={filter === category}
               onClick={() => setFilter(category)}
+              variants={{
+                hidden: { opacity: 0, y: 24, scale: 0.7 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: { duration: 0.6, ease: back },
+                },
+              }}
+              whileTap={{ scale: 0.94 }}
               className={cn(
-                "rounded-full border px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-500",
+                "relative rounded-full border px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-500",
                 filter === category
-                  ? "border-emerald-800 bg-emerald-800 text-cream-50"
+                  ? "border-emerald-800 text-cream-50"
                   : "border-emerald-900/20 text-emerald-900 hover:border-gold-500 hover:text-gold-600",
               )}
             >
-              {category}
-            </button>
+              {/* One pill for the chosen filter: it slides from the old one to the new. */}
+              {filter === category && (
+                <motion.span
+                  layoutId="gallery-filter"
+                  aria-hidden="true"
+                  className="absolute -inset-px rounded-full bg-emerald-800"
+                  transition={{ duration: 0.6, ease: curtain }}
+                />
+              )}
+              <span className="relative">{category}</span>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
 
         <div ref={frame} className="mt-12">
           {/* Tiles carry half a gap of margin on every side; this wrapper takes it back at the edges. */}
@@ -129,7 +228,7 @@ export function EditorialGallery({ items }: Props) {
                 my.set(event.clientY);
               }}
             >
-              <AnimatePresence mode="popLayout" initial={false}>
+              <AnimatePresence mode="popLayout">
                 {/* One flat list: tiles, with a row-ending marker after the last tile of each row. */}
                 {layout.rows.flatMap((row, rowIndex) => [
                   ...row.map((index) => {
@@ -153,25 +252,60 @@ export function EditorialGallery({ items }: Props) {
                           margin: gap / 2,
                         }}
                         className="group/tile relative block min-w-0 overflow-hidden rounded-[1.1rem] text-left lg:cursor-none"
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial="hidden"
+                        whileInView="show"
                         exit={{ opacity: 0, scale: 0.94 }}
                         viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                        // Tiles in a row arrive one after another, left to right.
                         transition={{
-                          duration: 0.9,
-                          ease: silk,
-                          delay: (index % 4) * 0.07,
+                          delayChildren: row.indexOf(index) * 0.13,
                         }}
                       >
-                        <Image
-                          src={item.image}
-                          alt={item.alt}
-                          fill
-                          sizes={`${Math.max(12, Math.ceil(layout.share[index] * 92))}vw`}
-                          placeholder="blur"
-                          className="object-cover transition-transform duration-[1400ms] ease-silk group-hover/tile:scale-[1.06]"
-                        />
-                        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-end justify-between gap-3 bg-emerald-950/85 px-4 py-3 text-cream-50 transition-transform duration-700 ease-curtain group-hover/tile:translate-y-0 group-focus-visible/tile:translate-y-0">
+                        {/* The mask that opens from the bottom. The tile itself is never
+                            clipped, so it can still be detected coming into view. */}
+                        <motion.span
+                          className="absolute inset-0 block overflow-hidden rounded-[1.1rem]"
+                          variants={{
+                            hidden: reduce
+                              ? { opacity: 0 }
+                              : {
+                                  clipPath: "inset(100% 0% 0% 0% round 18px)",
+                                  y: 60,
+                                  opacity: 0,
+                                },
+                            // The first render happens before the motion preference is
+                            // known, so this has to undo the mask and the offset too.
+                            show: reduce
+                              ? {
+                                  clipPath: "inset(0% 0% 0% 0% round 18px)",
+                                  y: 0,
+                                  opacity: 1,
+                                  transition: {
+                                    clipPath: { duration: 0 },
+                                    y: { duration: 0 },
+                                  },
+                                }
+                              : {
+                                  clipPath: "inset(0% 0% 0% 0% round 18px)",
+                                  y: 0,
+                                  opacity: 1,
+                                  // Opacity switches on at once: it only hides the sliver
+                                  // left over before the mask opens.
+                                  transition: {
+                                    duration: 1.15,
+                                    ease: curtain,
+                                    opacity: { duration: 0.01 },
+                                  },
+                                },
+                          }}
+                        >
+                          <TileImage
+                            src={item.image}
+                            alt={item.alt}
+                            sizes={`${Math.max(12, Math.ceil(layout.share[index] * 92))}vw`}
+                          />
+                        </motion.span>
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-end justify-between gap-3 bg-emerald-950/85 px-4 py-3 text-cream-50 opacity-0 transition-[translate,opacity] duration-700 ease-curtain group-hover/tile:translate-y-0 group-hover/tile:opacity-100 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100">
                           <span className="font-serif text-lg leading-tight">
                             {item.caption}
                           </span>

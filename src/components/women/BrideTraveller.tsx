@@ -13,7 +13,9 @@ import {
   bride,
   BRIDE_ASPECT,
   BRIDE_MASK,
+  BrideShadow,
   FRAME_BACKDROP,
+  FRAME_DROP,
   FRAME_SHARE,
   FRAME_ZOOM,
 } from "@/components/women/BridePortrait";
@@ -101,8 +103,13 @@ export function BrideTraveller({ progress, container, frame, tilt, onPhase }: Pr
     };
 
     measure();
+    // Watch her own box and the frame as well as the screen: either can change
+    // size without the window resizing (a layout change, fonts, a hot reload),
+    // and a stale measure makes her travel at the wrong scale, then snap.
     const observer = new ResizeObserver(measure);
-    if (container.current) observer.observe(container.current);
+    for (const el of [container.current, frame.current, box.current]) {
+      if (el) observer.observe(el);
+    }
     window.addEventListener("resize", measure);
     return () => {
       observer.disconnect();
@@ -122,6 +129,8 @@ export function BrideTraveller({ progress, container, frame, tilt, onPhase }: Pr
   });
   const rotate = useTransform(t, (p) => p * tilt);
   const clipPath = useTransform<number, string>([t, measured], ([p]) => {
+    // Until she sets off nothing is cropped, and her shadow reaches past her box.
+    if (p <= 0) return "none";
     const trim = (geometry.current?.trim ?? 0) * p;
     // The arch rounds off early, well before the bottom is trimmed.
     const radius = (geometry.current?.radius ?? 0) * clamp(p / 0.45);
@@ -134,6 +143,9 @@ export function BrideTraveller({ progress, container, frame, tilt, onPhase }: Pr
   // it already reads as her frame, and the crop that follows has a reason.
   const backdrop = useTransform(t, (p) => clamp((p - 0.06) / 0.4));
   const zoom = useTransform(t, (p) => 1 + (FRAME_ZOOM - 1) * p);
+  const drop = useTransform(t, (p) => `${FRAME_DROP * p}%`);
+  // Her shadow belongs to the emerald hero: it goes as the cream stage opens behind her.
+  const shadow = useTransform(progress, (value) => 1 - through(value, 0.03, 0.14));
 
   useMotionValueEvent(progress, "change", (value) => {
     const next: BridePhase = value < 0.008 ? "rest" : value < BEATS.landed ? "travel" : "landed";
@@ -167,13 +179,16 @@ export function BrideTraveller({ progress, container, frame, tilt, onPhase }: Pr
         style={{ opacity: backdrop, height: `${FRAME_SHARE * 100}%` }}
         className={cn("arch absolute inset-x-0 top-0", FRAME_BACKDROP)}
       />
-      <motion.div style={{ scale: zoom, originY: 0 }} className="absolute inset-0">
+      <motion.div style={{ y: drop, scale: zoom, originY: 0 }} className="absolute inset-0">
+        <motion.div style={{ opacity: shadow }} className="absolute inset-0">
+          <BrideShadow />
+        </motion.div>
         <Image
           src={bride.src}
           alt=""
           fill
           loading="eager"
-          quality={85}
+          quality={bride.quality}
           sizes={bride.sizes}
           className={cn("object-cover", BRIDE_MASK)}
         />

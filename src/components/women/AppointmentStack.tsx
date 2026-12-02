@@ -8,7 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { GemMark } from "@/components/ui/Logo";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SplitText } from "@/components/ui/SplitText";
@@ -87,16 +87,31 @@ function StepCard({ index, approach, progress, still }: CardProps) {
       )}
     >
       <div className="grid h-full grid-rows-[40%_1fr] lg:grid-cols-[1fr_41%] lg:grid-rows-1">
-        <div className="relative lg:order-2">
+        <div className="relative overflow-hidden lg:order-2">
           <Image
             src={step.image}
             alt={step.alt}
             fill
-            sizes="(min-width: 1024px) 290px, 88vw"
+            sizes="(min-width: 1024px) 600px, 130vw"
             placeholder="blur"
-            className="object-cover"
-            style={{ objectPosition: step.focus }}
+            className={`object-cover ${
+              "focusWide" in step ? "object-(--focus) lg:object-(--focus-wide)" : ""
+            } ${
+              "zoom" in step
+                ? "origin-[50%_24%] scale-[1.45] lg:origin-[26%_8%] lg:scale-[1.95]"
+                : ""
+            }`}
+            style={
+              "focusWide" in step
+                ? ({ "--focus": step.focus, "--focus-wide": step.focusWide } as CSSProperties)
+                : { objectPosition: step.focus }
+            }
           />
+          {"credit" in step && (
+            <p className="absolute right-3 top-3 rounded-full bg-emerald-950/55 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.18em] text-cream-50/90 lg:hidden">
+              {step.credit}
+            </p>
+          )}
         </div>
         <div className="flex flex-col justify-center p-5 lg:p-9">
           <p className="font-serif text-[1.6rem] italic leading-none opacity-70 lg:text-[2rem]">
@@ -152,12 +167,19 @@ function LooksPanel() {
                   src={look.image}
                   alt={look.alt}
                   fill
-                  sizes="(min-width: 1024px) 19vw, 68vw"
+                  sizes="(min-width: 1024px) 30vw, 100vw"
                   placeholder="blur"
                   className="object-cover transition-transform duration-[1400ms] ease-silk group-hover/look:scale-[1.06]"
                   style={{ objectPosition: look.focus }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/15 to-transparent" />
+                {/* A photographer's credit, where the card's crop would cut off the
+                    mark on the photograph itself. */}
+                {look.credit && (
+                  <p className="absolute right-3 top-3 rounded-full bg-emerald-950/55 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.18em] text-cream-50/90">
+                    {look.credit}
+                  </p>
+                )}
                 <div className="absolute inset-x-0 bottom-0 p-4 text-cream-50 lg:p-5">
                   <p className="eyebrow text-gold-300">{look.word}</p>
                   <h3 className="mt-1.5 font-serif text-[1.2rem] leading-tight lg:text-[1.3rem]">

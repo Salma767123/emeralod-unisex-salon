@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import { women, salon, men } from "@/lib/images";
+import { women, salon, men, tamil } from "@/lib/images";
 
 export type Service = {
   id: string;
@@ -49,9 +49,9 @@ export const weddingCircle: Service[] = [
     badge: "Evening",
     blurb:
       "A more polished, evening-ready look: defined eyes, a luminous base and a finish made for stage lights and close-up photographs.",
-    image: women.receptionJewel,
-    alt: "Woman in a deep maroon outfit with a gold and emerald choker, nose ring and maang tikka, lit dramatically against a dark backdrop",
-    focus: "50% 26%",
+    image: women.receptionLook,
+    alt: "Smiling woman with polished evening makeup, long curls and a bronze sequinned lehenga, henna on her arms",
+    focus: "46% 14%",
   },
   {
     id: "engagement-makeup",
@@ -60,9 +60,9 @@ export const weddingCircle: Service[] = [
     badge: "Ceremony",
     blurb:
       "Soft, fresh and unmistakably you. A lighter look that flatters in person and in photographs, without feeling like a preview of the wedding day.",
-    image: women.engagementKundan,
-    alt: "Close portrait of a woman with her eyes closed and soft pink-gold eye makeup, her hand at her chin, wearing kundan earrings and a matching necklace",
-    focus: "58% 36%",
+    image: women.engagementLook,
+    alt: "Smiling woman in a blush sequinned lehenga with soft glowing makeup, under warm hanging lamps",
+    focus: "42% 30%",
   },
   {
     id: "bridesmaid-makeup",
@@ -71,9 +71,9 @@ export const weddingCircle: Service[] = [
     badge: "Bridal party",
     blurb:
       "For sisters, cousins and closest friends. Coordinated with the bride's look and individual to each face, so the whole group looks considered together.",
-    image: women.bridesmaidsSteps,
-    alt: "A bride and her bridesmaids in pale embroidered lehengas laughing together on a staircase",
-    focus: "52% 42%",
+    image: women.bridesmaidsSarees,
+    alt: "A bride in a peach silk saree with three bridesmaids in green, orange and maroon silks, all smiling and holding each other",
+    focus: "50% 20%",
   },
 ];
 
@@ -85,9 +85,9 @@ export const occasionReel: Service[] = [
     badge: "Occasion",
     blurb:
       "Birthdays, festivals, cocktail evenings. Tell us the occasion and how bold you want to go, and we will take it from there.",
-    image: women.partyModern,
-    alt: "Woman with long dark hair, glittering winged eye makeup, a black strapless top, feather choker and mesh glove, posing in a studio",
-    focus: "50% 26%",
+    image: women.partyBronze,
+    alt: "Close portrait of a woman with warm bronze eye makeup, glowing skin, a rose lip and pearl drop earrings",
+    focus: "50% 30%",
   },
   {
     id: "creative-makeup",
@@ -197,25 +197,33 @@ export const appointmentSteps = [
     numeral: "i.",
     title: "It starts with a conversation",
     text: "Every appointment begins with questions: the occasion, the outfit, the look you have in mind and the one you would rather avoid.",
-    image: women.artistWarmLight,
-    alt: "Bride in a lace gown lit by warm window light as a makeup brush is raised to her face",
-    focus: "32% 30%",
+    image: women.lipTouch,
+    alt: "Black-and-white close-up of eyeliner being drawn on a bride wearing a pearl headpiece",
+    // A wide photograph in a panel that is upright on desktop (only the sides
+    // are trimmed) and a shallow strip on smaller screens (top and bottom are).
+    focus: "48% 40%",
+    focusWide: "52% 50%",
+    // The photographer's mark sits on the bottom edge. The strip crops it off,
+    // so smaller screens carry a written credit instead.
+    credit: "Photo: Ashokarsh",
   },
   {
     numeral: "ii.",
     title: "The work is done patiently",
     text: "Makeup, hair and grooming by people who care how the result looks up close, not only from across the room.",
-    image: women.brideEmeraldGlance,
-    alt: "Smiling bride in a red embroidered lehenga and veil with emerald and kundan jewellery, glancing to one side",
+    image: tamil.wBrideGarland,
+    alt: "Bride in a red and blue silk saree wearing a flower garland and gold jewellery",
     focus: "50% 28%",
   },
   {
     numeral: "iii.",
     title: "You decide when it is finished",
     text: "You leave when you are happy with what you see in the mirror. Not before.",
-    image: women.brideHeritageSmile,
-    alt: "Smiling bride in a red silk saree wearing layered traditional gold jewellery and flowers in her hair",
-    focus: "50% 30%",
+    image: tamil.wSilkSmile,
+    alt: "Smiling woman with polished makeup in a green and silver silk saree, with an emerald choker and flowers in her hair",
+    focus: "50% 14%",
+    // Cropped closer in the card, so the finished makeup can actually be seen.
+    zoom: true,
   },
 ];
 
@@ -226,48 +234,49 @@ export const looks = [
     title: "Bridal transformations",
     word: "Bridal",
     text: "From bare skin to the final pin, built in layers so the look holds its shape through the whole day.",
-    image: women.bridePalms,
-    alt: "Smiling bride in a red and ivory lehenga with layered gold jewellery, standing among dark palm leaves",
+    image: women.bride,
+    alt: "Bride in a rust silk saree with layered gold necklaces and jasmine in her hair",
     focus: "50% 22%",
   },
   {
     title: "Natural & elegant",
     word: "Natural",
     text: "Skin that still looks like skin. Quiet definition for people who want to look rested, not made up.",
-    image: women.naturalBlueSaree,
-    alt: "Woman in a royal blue saree with softly defined makeup, photographed against an olive backdrop",
-    focus: "50% 24%",
+    image: women.naturalGlow,
+    alt: "Bride with warm, soft-glow makeup, eyes lowered as she fastens her gold earring",
+    focus: "44% 50%",
   },
   {
     title: "Party & occasion",
     word: "Occasion",
     text: "A little more shine, a little more drama, scaled to the room you are walking into.",
-    image: women.partyGold,
-    alt: "Close portrait of a woman wearing gold-leaf glitter eyeshadow",
+    image: women.partyGlam,
+    alt: "Woman with glowing skin, bronze eyes and a berry lip, wearing gold drop earrings and a sequinned pink outfit",
     focus: "50% 30%",
   },
   {
     title: "Creative styles",
     word: "Creative",
     text: "Colour, graphic lines and unexpected texture for the days you want to be noticed.",
-    image: women.lookCreative,
-    alt: "Editorial portrait with vivid blue eyeshadow",
-    focus: "50% 35%",
+    image: women.newLook,
+    alt: "Close view of shimmering bronze eye makeup, long lashes and a deep red lip, with a gold maang tikka and red silk saree",
+    focus: "50% 30%",
   },
   {
     title: "Finishing details",
     word: "Finish",
     text: "Lashes set, edges softened, lips checked twice. The last ten minutes are where a good look becomes a finished one.",
-    image: women.artistFinish,
-    alt: "Makeup artist painting a bride's lips with a fine brush",
-    focus: "60% 30%",
+    image: women.linerDetail,
+    alt: "Makeup artist drawing a fine line of eyeliner on a bride wearing gold jewellery",
+    focus: "52% 50%",
+    credit: "Photo: FZF",
   },
 ];
 
 /* ── Gallery ──────────────────────────────────────────────────────── */
 
-// The order matters to the layout: on a wide screen these fall into four full-width rows of even
-// height (4 portraits · landscape + 3 · landscape + 3 · landscape + 2). When adding or moving
+// The order matters to the layout: these are packed into full-width rows of even height, and
+// makeup and hair alternate towards the end so neither bunches up. When adding or moving
 // photographs, check the gallery again; see lib/justified-rows.
 export const womenGallery: GalleryItem[] = [
   {
@@ -277,9 +286,15 @@ export const womenGallery: GalleryItem[] = [
     category: "Hair",
   },
   {
-    image: women.brideHeritageEyes,
-    alt: "Close portrait of a bride with kohl-lined eyes, a gold maang tikka and layered pearl jewellery",
-    caption: "Kohl, gold and pearls",
+    image: women.receptionLook,
+    alt: "Smiling woman with polished evening makeup, long curls and a bronze sequinned lehenga, henna on her arms",
+    caption: "Reception glam",
+    category: "Makeup",
+  },
+  {
+    image: women.brideHeritageSmile,
+    alt: "Smiling bride with a maang tikka, layered silver and gold necklaces and a rust silk saree",
+    caption: "Heritage bride",
     category: "Makeup",
   },
   {
@@ -289,9 +304,15 @@ export const womenGallery: GalleryItem[] = [
     category: "Salon",
   },
   {
-    image: women.brideRedVeil,
-    alt: "Bride looking down beneath a sheer red veil, wearing a gold nose ring and layered necklace",
-    caption: "Under the veil",
+    image: women.engagementLook,
+    alt: "Smiling woman in a blush sequinned lehenga with soft glowing makeup, under warm hanging lamps",
+    caption: "Engagement glow",
+    category: "Makeup",
+  },
+  {
+    image: tamil.wYellowSunset,
+    alt: "Woman in a yellow saree with a red bindi and gold earrings, glancing aside at sunset",
+    caption: "Golden hour glow",
     category: "Makeup",
   },
   {
@@ -301,15 +322,15 @@ export const womenGallery: GalleryItem[] = [
     category: "Hair",
   },
   {
-    image: men.beardProfile,
-    alt: "Barber trimming a client's beard with scissors",
-    caption: "Beard work",
+    image: men.greyShirt,
+    alt: "Young man with a swept-up quiff and neat beard in a grey shirt, in a garden",
+    caption: "Sharp quiff",
     category: "Grooming",
   },
   {
-    image: women.brideEmeraldSmile,
-    alt: "Smiling bride in a red lehenga with an emerald and kundan necklace, matching earrings and maang tikka",
-    caption: "Emerald and kundan",
+    image: tamil.wStudioSaree,
+    alt: "Woman in a yellow and pink silk saree with gold temple jewellery and flowers in her braid, in a studio",
+    caption: "Silk and temple gold",
     category: "Makeup",
   },
   {
@@ -325,9 +346,9 @@ export const womenGallery: GalleryItem[] = [
     category: "Salon",
   },
   {
-    image: women.brideRedLips,
-    alt: "Woman looking down with a classic red lip, warm eyeshadow and a jewelled maang tikka",
-    caption: "A classic red lip",
+    image: tamil.wSilkSmile,
+    alt: "Smiling woman with polished makeup in a green and silver silk saree with an emerald choker",
+    caption: "A bold lip",
     category: "Makeup",
   },
   {
@@ -337,22 +358,22 @@ export const womenGallery: GalleryItem[] = [
     category: "Salon",
   },
   {
-    image: women.brideMaroon,
-    alt: "Bride seated in a maroon embroidered lehenga, looking down at her bangles",
+    image: tamil.wPurpleSmile,
+    alt: "Smiling woman with soft makeup in a purple silk saree, holding a pink flower",
     caption: "Ready for the day",
     category: "Makeup",
   },
   {
-    image: men.washBasin,
-    alt: "Man relaxing with his eyes closed while his hair is washed at a salon basin",
-    caption: "At the basin",
+    image: men.watchCheck,
+    alt: "Smiling man with styled hair and a trimmed beard in a white shirt, checking his watch",
+    caption: "Dressed for the day",
     category: "Grooming",
   },
   {
-    image: women.hairJasmineBack,
-    alt: "Woman seen from behind in a silk saree, her low bun dressed with jasmine flowers",
-    caption: "Low bun with jasmine",
-    category: "Hair",
+    image: women.eyesCloseUp,
+    alt: "Close portrait with deep red eye makeup and a nude lip, hands framing the face",
+    caption: "Eyes first",
+    category: "Makeup",
   },
   {
     image: women.brideSouthSmile,
@@ -360,12 +381,66 @@ export const womenGallery: GalleryItem[] = [
     caption: "Temple jewellery, soft glam",
     category: "Makeup",
   },
+  {
+    image: women.artistEyeliner,
+    alt: "Makeup artist drawing eyeliner on a closed eye",
+    caption: "The fine line",
+    category: "Makeup",
+  },
+  {
+    image: women.hairUpdo,
+    alt: "Pinned low updo dressed with blush roses and small leaves",
+    caption: "Roses in a low updo",
+    category: "Hair",
+  },
+  {
+    image: women.engagementKundan,
+    alt: "Soft shimmer eye makeup with kundan necklace, earrings and ring",
+    caption: "Soft shimmer and kundan",
+    category: "Makeup",
+  },
+  {
+    image: women.hairCurls,
+    alt: "Half-up hairstyle with long loose curls and a silver hair vine",
+    caption: "Half up, soft curls",
+    category: "Hair",
+  },
+  {
+    image: women.naturalBlueSaree,
+    alt: "Woman in a deep blue silk saree against an olive studio backdrop",
+    caption: "Blue silk, clean skin",
+    category: "Makeup",
+  },
+  {
+    image: women.hairGarland,
+    alt: "Bride seen from behind, hair dressed with a thick jasmine and red flower garland",
+    caption: "Garland hair",
+    category: "Hair",
+  },
+  {
+    image: women.receptionJewel,
+    alt: "Bridal portrait with a green and gold necklace, maang tikka and nose ring",
+    caption: "Jewelled evening",
+    category: "Makeup",
+  },
+  {
+    image: women.hairLongBraid,
+    alt: "Long bridal braid dressed with flowers down the back of a green silk saree",
+    caption: "The flower braid",
+    category: "Hair",
+  },
+  {
+    image: women.flowerPink,
+    alt: "Woman in a bright pink ruffled outfit holding a potted flower",
+    caption: "Bright pink",
+    category: "Makeup",
+  },
 ];
 
 /* ── Contact ──────────────────────────────────────────────────────── */
 
 export const contactImage = {
-  image: women.brideOliveVeil,
-  alt: "Bride in a deep red embroidered lehenga and veil, smiling softly against an olive green backdrop",
-  focus: "50% 20%",
+  image: tamil.wStudioSaree,
+  alt: "Woman in a yellow and pink silk saree with gold temple jewellery and flowers in her braid, in a studio",
+  focus: "50% 18%",
 };
